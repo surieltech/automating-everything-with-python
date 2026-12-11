@@ -1,13 +1,15 @@
 from fpdf import FPDF
 
-#define pdf pattern
+#define o padrao do pdf
 pdf = FPDF(orientation='P', unit='pt', format='A4')
-#create a new page
+#cria uma nova pagina
 pdf.add_page()
 
 pdf.image('crocodile.jpg', w=80, h=50)
 
 pdf.set_font(family='Times', style='B', size=24)
+# w=0 = largura total da página, h=50 = altura da célula
+# align='C' = centralizado, ln=1 = quebra linha depois
 pdf.cell(w=0, h=50, text='Crocodile', align='C', ln=1)
 
 pdf.set_font(family='Times', style='B', size=16)
@@ -29,5 +31,5 @@ pdf.cell(w=100, h=25, text='Family:')
 pdf.set_font(family='Times', size=16)
 pdf.cell(w=100, h=25, text='Crocodylidae', ln=1)
 
-# saves pdf
+# salva o pdf e literalmente cria ele
 pdf.output('output.pdf')
